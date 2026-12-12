@@ -8,7 +8,7 @@ const socialLinks = [
     ['github', 'https://github.com/zhdanovme'],
     ['linkedin', 'https://www.linkedin.com/in/zhdanovme/'],
     ['instagram', 'https://www.instagram.com/zhdanov.me/'],
-    ['tg', 'https://t.me/zhdanovme'],
+    ['telegram', 'https://t.me/zhdanovme'],
 ];
 
 test('the header exposes every requested social profile safely', () => {
