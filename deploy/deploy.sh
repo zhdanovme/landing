@@ -17,7 +17,6 @@ IMAGE=localhost:5000/zhdanov-landing
 # публичный домен проверяется информативно (зависит от DNS).
 CHECK_URL=https://zhdanov.147-93-157-207.sslip.io
 PUBLIC_URL=https://zhdanov.me
-EXPECT='<title>Zhdanov Dmitrii CV</title>'
 ROLLOUT_TIMEOUT_S=300
 
 die() {
@@ -55,6 +54,13 @@ wait_rollout() {
   die "за ${ROLLOUT_TIMEOUT_S}s не перешли на $1 (сейчас: ${state:-нет контейнера})"
 }
 
+# <title> берётся из выкатываемого коммита: он меняется вместе с контентом,
+# а при откате должен совпасть со старым.
+load_expected_title() {
+  EXPECT=$(git show "$1:index.html" 2>/dev/null | grep -o '<title>.*</title>') ||
+    die "не найден <title> в index.html коммита $1"
+}
+
 fetch_ok() { curl -fsS -m 20 "$1/" 2>/dev/null | grep -qF "$EXPECT"; }
 
 verify_site() {
@@ -75,6 +81,7 @@ verify_site() {
 if [[ ${1:-} == --switch ]]; then
   SHA=${2:-}
   [[ $SHA =~ ^[0-9a-f]{7,40}$ ]] || die "--switch требует sha образа"
+  load_expected_title "$SHA"
   coolify_switch "$SHA"
   wait_rollout "$SHA"
   verify_site
@@ -84,6 +91,7 @@ fi
 git diff --quiet HEAD || log "! есть незакоммиченные правки — в образ попадёт только HEAD"
 git cat-file -e HEAD:Dockerfile 2>/dev/null || die "Dockerfile не закоммичен"
 SHA=$(git rev-parse --short HEAD)
+load_expected_title "$SHA"
 log "исходники HEAD ($SHA) → $HOST:$REMOTE_DIR/src"
 remote "rm -rf $REMOTE_DIR/src && mkdir -p $REMOTE_DIR/src"
 git archive HEAD | ssh "${SSH_OPTS[@]}" "$HOST" "tar -x -C $REMOTE_DIR/src"

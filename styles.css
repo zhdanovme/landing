@@ -179,7 +179,6 @@ body {
 .text-dark { color: var(--color-dark); }
 .text-gray { color: var(--color-gray); }
 .text-muted { color: var(--color-dark-50); }
-.text-right { text-align: right; }
 
 /* Links */
 .styled-link {
@@ -330,25 +329,6 @@ body {
     width: 1px;
 }
 
-.about-timeline {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 10px;
-    width: 440px;
-    overflow: hidden;
-}
-
-.timeline-years {
-    flex: none;
-    width: auto;
-}
-
-.timeline-roles {
-    flex: 1 0 0;
-    width: 1px;
-}
-
 .about-bio {
     display: flex;
     flex-direction: column;
@@ -405,12 +385,13 @@ body {
     word-break: break-word;
 }
 
-.job-body ul {
-    margin-top: 0;
+/* .body-text is needed to outrank the pre-wrap rule above */
+.job-body ul.body-text {
+    white-space: normal;
 }
 
-.job-body ul li {
-    margin-bottom: 0;
+.job-body ul li + li {
+    margin-top: 8px;
 }
 
 .job-body ul li p {
@@ -549,10 +530,6 @@ body {
         flex: none;
     }
 
-    .about-timeline {
-        width: 100%;
-    }
-
     .footer-divider-col {
         display: none;
     }
@@ -582,5 +559,169 @@ body {
 
     .section-title {
         font-size: 13px;
+    }
+}
+
+/* ===== PRINT / SAVE AS PDF ===== */
+/* Must stay last: at A4/Letter width the mobile media query also matches. */
+@page {
+    margin: 14mm 15mm;
+}
+
+@media print {
+    :root {
+        --color-gray: #5a5a5a;
+        --color-dark-50: #5a5a5a;
+        --print-side-col: 46mm;
+    }
+
+    /* Blocks not scrolled into view yet are still opacity: 0 */
+    .anim {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    /* Block + float instead of flex: flex rows do not split across pages reliably */
+    .page,
+    .content,
+    .home,
+    .home-main,
+    .about,
+    .experience,
+    .education,
+    .section-content,
+    .about-bio,
+    .job,
+    .job-body {
+        display: block;
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .content {
+        padding: 0;
+    }
+
+    .home-sidebar,
+    .section-title-col {
+        float: left;
+        position: static;
+        width: var(--print-side-col);
+        padding-right: 5mm;
+    }
+
+    .home-main,
+    .section-content {
+        margin-left: var(--print-side-col);
+    }
+
+    .home::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+    .about,
+    .experience,
+    .education {
+        margin-top: 7mm;
+        padding-top: 5mm;
+        border-top: 1px solid #d0d0d0;
+    }
+
+    .hero-spacer,
+    .edu-spacer,
+    .sidebar-cta,
+    .footer {
+        display: none;
+    }
+
+    /* pre-wrap renders the HTML source indentation as blank lines and offsets */
+    .hero-heading,
+    .job-header .job-title,
+    .job-header .job-meta,
+    .job-body .body-text,
+    .job-body ul {
+        white-space: normal;
+    }
+
+    /* Typography */
+    .hero-heading {
+        font-size: 15pt;
+    }
+
+    .nav-text,
+    .book-meeting,
+    .section-title,
+    .job-meta {
+        font-size: 9pt;
+    }
+
+    .job-title {
+        font-size: 12pt;
+    }
+
+    .body-text,
+    .job-body ul li p {
+        font-size: 9.5pt;
+        line-height: 140%;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .logo-img {
+        width: 20mm;
+        height: 20mm;
+    }
+
+    .contact-links {
+        padding: 5mm 0 3mm;
+        gap: 1mm;
+    }
+
+    /* A paper copy needs the address itself */
+    .book-meeting {
+        white-space: normal;
+    }
+
+    /* Sized so that the URL path fits the side column without splitting the id */
+    .book-meeting a::after {
+        content: attr(href);
+        display: block;
+        margin-top: 1mm;
+        font-size: 7.5pt;
+        overflow-wrap: anywhere;
+    }
+
+    .about-bio .body-text + .body-text {
+        margin-top: 2mm;
+    }
+
+    /* Jobs */
+    .job,
+    .home {
+        break-inside: avoid;
+    }
+
+    .job-header {
+        margin-bottom: 2mm;
+        gap: 1mm;
+        break-after: avoid;
+    }
+
+    /* Margin instead of a separator: it collapses when a job starts a new page */
+    .separator {
+        display: none;
+    }
+
+    .job + .separator + .job {
+        margin-top: 8mm;
+    }
+
+    .job-body ul li + li {
+        margin-top: 1mm;
     }
 }
