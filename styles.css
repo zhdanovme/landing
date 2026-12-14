@@ -104,11 +104,37 @@ body {
     font-style: normal;
     letter-spacing: -0.02em;
     line-height: 130%;
-    color: var(--color-gray);
+    color: var(--color-dark);
     white-space: pre-wrap;
 }
 
-.hero-heading .text-dark {
+/* Role badges under the name */
+.role-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.role-badges li {
+    padding: 6px 14px;
+    border: 1px solid var(--color-gray);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 130%;
+    color: var(--color-dark);
+}
+
+.hero-experience {
+    margin-top: 6px;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 130%;
     color: var(--color-dark);
 }
 
@@ -176,7 +202,6 @@ body {
 }
 
 /* Color utilities */
-.text-dark { color: var(--color-dark); }
 .text-gray { color: var(--color-gray); }
 .text-muted { color: var(--color-dark-50); }
 
@@ -336,6 +361,18 @@ body {
     gap: 16px;
 }
 
+.about-bio li p {
+    display: flex;
+    align-items: baseline;
+}
+
+.bio-years {
+    flex: 0 0 5.6em;
+    font-size: 0.875em;
+    color: var(--color-gray);
+    white-space: nowrap;
+}
+
 /* ===== EXPERIENCE LIST ===== */
 .experience-list,
 .education-list {
@@ -384,6 +421,7 @@ body {
     word-break: break-word;
 }
 
+.about-bio li + li,
 .job-body ul li + li {
     margin-top: 8px;
 }
@@ -537,6 +575,15 @@ body {
         font-size: 16px;
     }
 
+    .role-badges li {
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+
+    .hero-experience {
+        font-size: 15px;
+    }
+
     .nav-text {
         font-size: 13px;
     }
@@ -679,18 +726,22 @@ body {
         line-height: 115%;
     }
 
-    .hero-roles {
-        display: block;
-        margin-top: 2mm;
-        font-size: 9.5pt;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        line-height: 140%;
-        text-wrap: balance;
+    .role-badges {
+        gap: 1.5mm;
+        margin-top: 2.5mm;
     }
 
-    .hero-roles br {
-        display: none;
+    .role-badges li {
+        padding: 0.7mm 2.4mm;
+        border-width: 0.75pt;
+        font-size: 8.5pt;
+        letter-spacing: -0.005em;
+    }
+
+    .hero-experience {
+        margin-top: 1mm;
+        font-size: 11pt;
+        letter-spacing: -0.005em;
     }
 
     .about {
@@ -779,10 +830,16 @@ body {
         grid-area: 2 / 2;
     }
 
+    .bio-years {
+        flex-basis: 6.4em;
+    }
+
+    .about-bio ul.body-text,
     .job-body ul.body-text {
         padding-left: 4mm;
     }
 
+    .about-bio li + li,
     .job-body ul li + li {
         margin-top: 0.4mm;
     }
