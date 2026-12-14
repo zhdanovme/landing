@@ -271,22 +271,45 @@ body {
 
 .contact-links {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
     width: 100%;
     padding: 30px 0 42px;
-    overflow: hidden;
 }
 
 .contact-link {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 5px;
-    width: 100%;
+    gap: 8px;
+    color: var(--color-dark);
     text-decoration: none;
 }
 
+/* Larger hit area without moving the icons */
+.contact-link::before {
+    content: "";
+    position: absolute;
+    inset: -7px -10px;
+}
+
+.contact-icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.print-only {
+    display: none;
+}
+
+.contact-link:hover,
 .contact-link:hover .nav-text {
     color: var(--color-gray);
 }
@@ -693,8 +716,26 @@ body {
     }
 
     .contact-links {
+        display: block;
         padding: 4mm 0 2.5mm;
-        gap: 0.9mm;
+    }
+
+    .contact-link {
+        gap: 1.5mm;
+        margin: 0 0 0.9mm;
+    }
+
+    .contact-link::before {
+        display: none;
+    }
+
+    .contact-icon {
+        width: 3mm;
+        height: 3mm;
+    }
+
+    .print-only {
+        display: inline;
     }
 
     .nav-text,

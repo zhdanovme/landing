@@ -15,7 +15,7 @@ test('the header exposes every requested social profile safely', () => {
     for (const [label, href] of socialLinks) {
         const escapedHref = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const linkPattern = new RegExp(
-            `<a[^>]+href="${escapedHref}"[^>]+target="_blank"[^>]+rel="noopener"[^>]*>[\\s\\S]*?${label}`,
+            `<a[^>]+href="${escapedHref}"[^>]+target="_blank"[^>]+rel="noopener"[^>]+aria-label="${label}"`,
             'i',
         );
 
